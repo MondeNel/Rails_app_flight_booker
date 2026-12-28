@@ -1,29 +1,43 @@
-<h1>Passenger Information</h1>
+<div class="bg-sky-900 text-white rounded-xl p-6 mb-8 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <div>
+    <span class="text-xs uppercase tracking-wider text-sky-300 font-semibold">Selected Flight #<%= @flight.id %></span>
+    <h1 class="text-2xl font-bold mt-1">
+      <%= @flight.departure_airport.code %> → <%= @flight.arrival_airport.code %>
+    </h1>
+    <p class="text-sm text-sky-200 mt-0.5"><%= @flight.formatted_date %> • <%= @flight.duration %> mins</p>
+  </div>
+  <div class="bg-sky-800/80 px-4 py-2 rounded-lg text-sm">
+    <span class="text-sky-300">Passengers:</span>
+    <span class="font-bold ml-1"><%= @booking.passengers.size %></span>
+  </div>
+</div>
 
-<p>
-  <strong>Flight #<%= @flight.id %>:</strong>
-  <%= @flight.departure_airport.code %> to <%= @flight.arrival_airport.code %>
-  on <%= @flight.formatted_date %>
-</p>
-
-<%= form_with model: @booking, local: true do |f| %>
+<%= form_with model: @booking, local: true, class: "space-y-6" do |f| %>
   <%= f.hidden_field :flight_id, value: @flight.id %>
 
   <% @booking.passengers.each_with_index do |passenger, index| %>
-    <fieldset>
-      <legend>Passenger <%= index + 1 %></legend>
+    <fieldset class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <legend class="px-2 text-sm font-bold uppercase tracking-wider text-sky-700">
+        Passenger <%= index + 1 %>
+      </legend>
+
       <%= f.fields_for :passengers, passenger do |p_form| %>
-        <div>
-          <%= p_form.label :name %>
-          <%= p_form.text_field :name, required: true %>
-        </div>
-        <div>
-          <%= p_form.label :email %>
-          <%= p_form.email_field :email, required: true %>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+          <div>
+            <%= p_form.label :name, "Full Name", class: "block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1" %>
+            <%= p_form.text_field :name, required: true, placeholder: "e.g. Thabo Mokoena", class: "w-full rounded-lg border-slate-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 text-sm" %>
+          </div>
+          <div>
+            <%= p_form.label :email, "Email Address", class: "block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1" %>
+            <%= p_form.email_field :email, required: true, placeholder: "e.g. thabo@example.co.za", class: "w-full rounded-lg border-slate-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 text-sm" %>
+          </div>
         </div>
       <% end %>
     </fieldset>
   <% end %>
 
-  <%= f.submit 'Confirm Booking' %>
+  <div class="flex items-center justify-between pt-2">
+    <%= link_to "← Back to Search", root_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+    <%= f.submit "Confirm Booking", class: "bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg shadow-sm cursor-pointer transition" %>
+  </div>
 <% end %>

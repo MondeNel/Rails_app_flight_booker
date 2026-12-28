@@ -1,43 +1,66 @@
-<h1>Search Flights</h1>
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-8">
+  <h1 class="text-2xl font-bold text-slate-900 mb-1">Search Flights</h1>
+  <p class="text-sm text-slate-500 mb-6">Select your departure hub, destination, date, and number of passengers.</p>
 
-<%= form_with url: flights_path, method: :get, local: true do |f| %>
-  <div>
-    <%= f.label :departure_airport_id, 'From:' %>
-    <%= f.select :departure_airport_id, options_for_select(@airport_options, params[:departure_airport_id]) %>
-  </div>
+  <%= form_with url: flights_path, method: :get, local: true, class: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" do |f| %>
+    <div>
+      <%= f.label :departure_airport_id, "From", class: "block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1" %>
+      <%= f.select :departure_airport_id, options_for_select(@airport_options, params[:departure_airport_id]), {}, class: "w-full rounded-lg border-slate-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 text-sm" %>
+    </div>
 
-  <div>
-    <%= f.label :arrival_airport_id, 'To:' %>
-    <%= f.select :arrival_airport_id, options_for_select(@airport_options, params[:arrival_airport_id]) %>
-  </div>
+    <div>
+      <%= f.label :arrival_airport_id, "To", class: "block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1" %>
+      <%= f.select :arrival_airport_id, options_for_select(@airport_options, params[:arrival_airport_id]), {}, class: "w-full rounded-lg border-slate-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 text-sm" %>
+    </div>
 
-  <div>
-    <%= f.label :num_tickets, 'Passengers:' %>
-    <%= f.select :num_tickets, options_for_select(1..4, params[:num_tickets]) %>
-  </div>
+    <div>
+      <%= f.label :num_tickets, "Passengers", class: "block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1" %>
+      <%= f.select :num_tickets, options_for_select(1..4, params[:num_tickets]), {}, class: "w-full rounded-lg border-slate-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 text-sm" %>
+    </div>
 
-  <div>
-    <%= f.label :date, 'Date:' %>
-    <%= f.select :date, options_for_select(@date_options, params[:date]) %>
-  </div>
+    <div>
+      <%= f.label :date, "Departure Date", class: "block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1" %>
+      <%= f.select :date, options_for_select(@date_options, params[:date]), {}, class: "w-full rounded-lg border-slate-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 text-sm" %>
+    </div>
 
-  <%= f.submit 'Search' %>
-<% end %>
+    <div class="sm:col-span-2 lg:col-span-4 flex justify-end pt-2">
+      <%= f.submit "Search Flights", class: "w-full sm:w-auto bg-sky-600 hover:bg-sky-700 text-white font-semibold px-6 py-2.5 rounded-lg shadow-sm cursor-pointer transition" %>
+    </div>
+  <% end %>
+</div>
 
 <% if @flights.present? %>
-  <h2>Available Flights</h2>
-  <%= form_with url: new_booking_path, method: :get, local: true do |f| %>
-    <%= f.hidden_field :num_tickets, value: params[:num_tickets] %>
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+    <h2 class="text-lg font-bold text-slate-900 mb-4">Available Flights (<%= @flights.count %>)</h2>
 
-    <% @flights.each do |flight| %>
-      <div>
-        <%= f.radio_button :flight_id, flight.id, required: true %>
-        <%= f.label "flight_id_#{flight.id}", "#{flight.departure_airport.code} -> #{flight.arrival_airport.code} | #{flight.formatted_date} (#{flight.duration} mins)" %>
+    <%= form_with url: new_booking_path, method: :get, local: true, class: "space-y-3" do |f| %>
+      <%= f.hidden_field :num_tickets, value: params[:num_tickets] %>
+
+      <% @flights.each do |flight| %>
+        <label for="flight_id_<%= flight.id %>" class="flex items-center justify-between p-4 rounded-lg border border-slate-200 hover:border-sky-400 hover:bg-sky-50/40 cursor-pointer transition">
+          <div class="flex items-center gap-4">
+            <%= f.radio_button :flight_id, flight.id, required: true, class: "h-4 w-4 text-sky-600 focus:ring-sky-500 border-slate-300" %>
+            <div>
+              <div class="font-bold text-slate-900">
+                <%= flight.departure_airport.code %> <span class="text-sky-600 mx-1">→</span> <%= flight.arrival_airport.code %>
+              </div>
+              <div class="text-sm text-slate-500"><%= flight.formatted_date %></div>
+            </div>
+          </div>
+          <span class="text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1 rounded-full">
+            <%= flight.duration %> mins
+          </span>
+        </label>
+      <% end %>
+
+      <div class="pt-4 flex justify-end">
+        <%= f.submit "Select Flight", class: "w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg shadow-sm cursor-pointer transition" %>
       </div>
     <% end %>
-
-    <%= f.submit 'Select Flight' %>
-  <% end %>
+  </div>
 <% elsif params[:commit] %>
-  <p>No flights found for that route and date.</p>
+  <div class="bg-white rounded-xl border border-slate-200 p-8 text-center">
+    <p class="text-slate-600 font-medium">No flights found for that route and date.</p>
+    <p class="text-sm text-slate-400 mt-1">Try selecting two different airports (e.g., CPT to JNB).</p>
+  </div>
 <% end %>
