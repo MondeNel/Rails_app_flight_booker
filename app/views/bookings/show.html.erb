@@ -1,0 +1,16 @@
+<h1>Booking Confirmation</h1>
+
+<p>
+  <strong>Flight:</strong> <%= @booking.flight.departure_airport.code %> -> <%= @booking.flight.arrival_airport.code %><br>
+  <strong>Departure:</strong> <%= @booking.flight.formatted_date %><br>
+  <strong>Duration:</strong> <%= @booking.flight.duration %> minutes
+</p>
+
+<h2>Passengers</h2>
+<ul>
+  <% @booking.passengers.each do |passenger| %>
+    <li><%= passenger.name %> (<%= passenger.email %>)</li>
+  <% end %>
+</ul>
+
+<%= link_to 'Book another flight', root_path %>
