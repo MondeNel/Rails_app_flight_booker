@@ -1,24 +1,44 @@
-# README
+# Odin Flight Booker
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A one-way airline flight booking application built with Ruby on Rails as part of [The Odin Project's Ruby on Rails Curriculum](https://theodinproject.com).
 
-Things you may want to cover:
+This project focuses on advanced form handling, prepopulated dropdowns, radio button selections, database seeding, and nested form submissions (`accepts_nested_attributes_for` and `fields_for`).
 
-* Ruby version
+## Features
 
-* System dependencies
+- **Flight Search:** Search available one-way flights across major South African hubs (`CPT`, `JNB`, `DUR`, `PLZ`, `BFN`) by departure airport, arrival airport, flight date, and passenger count (1–4).
+- **Flight Selection:** View matching flights with departure times and flight durations, and select a flight via radio buttons.
+- **Multi-Passenger Booking:** Dynamically renders passenger detail sub-forms based on the selected ticket count and creates the `Booking` and associated `Passenger` records in a single submission.
+- **Booking Confirmation:** Displays the finalized itinerary and passenger manifest upon successful booking.
 
-* Configuration
+## Data Architecture
 
-* Database creation
+- **`Airport`**: Stores airport codes and defines `departing_flights` and `arriving_flights` associations.
+- **`Flight`**: Links `departure_airport` and `arrival_airport` to the `airports` table, and provides search and date-formatting scopes.
+- **`Booking`**: Connects a `Flight` to multiple `Passengers` using `accepts_nested_attributes_for :passengers`.
+- **`Passenger`**: Stores passenger `name` and `email` linked to a `Booking`.
 
-* Database initialization
+## Local Setup
 
-* How to run the test suite
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com
+   cd Rails_app_flight_booker
+   ```
 
-* Services (job queues, cache servers, search engines, etc.)
+2. **Install dependencies:**
+   ```bash
+   bundle install
+   ```
 
-* Deployment instructions
+3. **Set up and seed the database:**
+   ```bash
+   rails db:migrate
+   rails db:seed:replant
+   ```
 
-* ...
+4. **Start the Rails server:**
+   ```bash
+   rails server
+   ```
+   Visit `http://localhost:3000` in your browser to search and book flights.
