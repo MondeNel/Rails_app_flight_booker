@@ -17,4 +17,8 @@ class Flight < ApplicationRecord
       start_datetime: params[:date].to_date.all_day
     )
   end
+
+  def formatted_date
+    start_datetime.strftime("%d %b %Y at %H:%M")
+  end
 end
